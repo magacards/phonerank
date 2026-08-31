@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhoneRank 2026 — рейтинг лучших смартфонов</title>
+<meta name="description" content="PhoneRank 2026 — удобный рейтинг флагманских смартфонов с поиском, фильтрами и сравнением характеристик.">
+<style>
+:root{
+  --bg:#080a0f;--panel:#111520;--panel2:#161c29;--panel3:#0d1119;--text:#f7f8fb;
+  --muted:#9aa6b8;--line:#263044;--violet:#7557ff;--cyan:#14d9ff;--green:#49d98b;
+  --orange:#ff9f43;--red:#ff667a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:
+radial-gradient(circle at 15% -10%,rgba(117,87,255,.20),transparent 28%),
+radial-gradient(circle at 100% 8%,rgba(20,217,255,.12),transparent 24%),var(--bg)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+::selection{background:rgba(20,217,255,.25)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 70%);z-index:-1}
+.wrap{max-width:1200px;margin:auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(8,10,15,.78);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:14px 0}.navActions{display:flex;align-items:center;gap:8px}.navBadge{font-size:12px;color:#dce5f3;background:#121827;border:1px solid #28344a;border-radius:999px;padding:7px 10px}
+.brandlogo{font-size:22px;font-weight:950;letter-spacing:-.7px}.brandlogo span{color:var(--cyan)}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap}
+.navlinks a{color:#cbd5e1;text-decoration:none;padding:9px 11px;border-radius:10px}
+.navlinks a:hover{background:#151b27}
+.hero{padding:62px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #2c3550;background:#121827;border-radius:999px;padding:7px 11px;color:#cbd4e5;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 18px rgba(73,217,139,.7)}
+.hero h1{font-size:clamp(44px,7vw,82px);line-height:.92;letter-spacing:-3px;margin:16px 0 18px;max-width:800px}
+.hero p{font-size:18px;line-height:1.65;color:var(--muted);max-width:740px}
+.heroActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:850;color:white;transition:transform .18s ease,filter .18s ease,border-color .18s ease}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btnPrimary{background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.btnGhost{background:#151b27;border:1px solid #2d384f;color:#e8eef8}
+.featured{position:relative;box-shadow:0 28px 80px rgba(0,0,0,.28);background:linear-gradient(145deg,#181e2d,#0d111a);border:1px solid var(--line);border-radius:30px;padding:24px;overflow:hidden}
+.featured:before{content:"";position:absolute;right:-60px;top:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(20,217,255,.28),transparent 68%)}
+.phoneArt{height:260px;display:grid;place-items:center}
+.phoneMock{width:145px;height:250px;border-radius:27px;background:linear-gradient(160deg,#292d38,#0c1017);border:3px solid #4a5364;box-shadow:0 24px 50px rgba(0,0,0,.35);position:relative;transform:rotate(7deg)}
+.phoneMock:before{content:"";position:absolute;inset:10px;border-radius:21px;background:
+radial-gradient(circle at 40% 25%,rgba(117,87,255,.8),transparent 23%),
+radial-gradient(circle at 70% 65%,rgba(20,217,255,.65),transparent 32%),
+linear-gradient(160deg,#141927,#06090e)}
+.camera{position:absolute;top:16px;left:16px;width:42px;height:62px;border-radius:14px;background:#1c2330;border:1px solid #48536a;z-index:2}
+.camera:before,.camera:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#05070b;border:2px solid #73809a;left:6px}
+.camera:before{top:7px}.camera:after{bottom:7px}
+.featuredTitle{font-size:25px;font-weight:900;margin:4px 0}
+.bigScore{font-size:58px;font-weight:950;line-height:1}.bigScore small{font-size:17px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{font-size:12px;padding:7px 9px;border-radius:999px;background:#111827;border:1px solid #2c3950;color:#dde6f3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 8px}.stat{padding:14px 16px;border:1px solid var(--line);background:rgba(17,21,32,.72);border-radius:16px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}
+.cat{border:1px solid var(--line);background:linear-gradient(180deg,#141a26,#0f141d);border-radius:18px;padding:16px;text-align:left;color:white}
+.cat b{display:block;font-size:16px}.cat span{color:var(--muted);font-size:13px}
+.cat.active{border-color:#5062a4;background:#182139}
+.controls{display:grid;grid-template-columns:1.55fr .9fr .9fr .9fr .9fr;gap:10px;margin:18px 0}
+.controls input,.controls select{width:100%;background:#10151f;color:white;border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;font-size:16px}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 16px}
+.sectionHead h2{font-size:32px;margin:0;letter-spacing:-1px}.sectionHead p{margin:5px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;overflow:hidden;background:linear-gradient(180deg,#151b28,#10151f);border:1px solid var(--line);border-radius:22px;padding:18px;min-width:0;box-shadow:0 12px 32px rgba(0,0,0,.16);transition:.2s ease}.card:before{content:"";position:absolute;inset:auto -70px -110px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(20,217,255,.10),transparent 68%);pointer-events:none}
+.card:hover{border-color:#4b5f83;transform:translateY(-4px);box-shadow:0 22px 48px rgba(0,0,0,.25)}
+.devicePreview{height:128px;display:grid;place-items:center;margin:2px 0 10px}.miniPhone{width:67px;height:116px;border-radius:15px;border:2px solid #59657a;background:linear-gradient(160deg,#232b3b,#080b11);position:relative;transform:rotate(7deg);box-shadow:0 14px 28px rgba(0,0,0,.32)}.miniPhone:before{content:"";position:absolute;inset:5px;border-radius:11px;background:radial-gradient(circle at 35% 30%,rgba(117,87,255,.75),transparent 28%),radial-gradient(circle at 72% 72%,rgba(20,217,255,.6),transparent 34%),#0b1018}.miniPhone:after{content:"";position:absolute;top:8px;left:8px;width:20px;height:28px;border-radius:7px;background:radial-gradient(circle at 6px 7px,#07090c 0 4px,#75839d 4px 5px,transparent 5px),radial-gradient(circle at 6px 20px,#07090c 0 4px,#75839d 4px 5px,transparent 5px),#1c2330;border:1px solid #48536a}
+.cardTop{display:flex;justify-content:space-between;gap:10px}.rank{color:var(--muted);font-size:12px}
+.score{font-size:24px;font-weight:950}
+.phoneName{font-size:22px;font-weight:900;margin-top:6px}.phoneBrand{color:var(--muted);font-size:14px}
+.scorebar{height:7px;background:#232b3b;border-radius:999px;overflow:hidden;margin:14px 0}.scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:999px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.spec{background:#0d121b;border:1px solid #222c3f;border-radius:13px;padding:10px;min-width:0}
+.spec b{font-size:12px;display:block;margin-bottom:4px}.spec span{font-size:12px;color:var(--muted);line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}.tag{font-size:11px;border:1px solid #2a3549;background:#111823;border-radius:999px;padding:6px 8px;color:#d8e0ec}
+.cardBtns{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;margin-top:16px}
+.cardBtns .btn{min-height:48px;padding:13px 14px;font-size:14px;flex:1;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.cardBtns .btn:hover{transform:translateY(-2px)}
+.cardBtns .details{background:#151d2b;border:1px solid #34415b;color:#edf3fb;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.cardBtns .details:hover{border-color:#566985;background:#1b2535}
+.cardBtns .cmp{background:linear-gradient(95deg,#7058ff,#15c9f4);border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 24px rgba(75,95,255,.22)}
+.cardBtns .cmp.isSelected{background:rgba(73,217,139,.13);border-color:rgba(73,217,139,.55);color:#8df0b7;box-shadow:none}
+.priceRow{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:14px 0 4px;padding:13px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(117,87,255,.10),rgba(20,217,255,.07));border:1px solid #293650}
+.priceLabel{font-size:12px;color:#9fb0c7;font-weight:800;text-transform:uppercase;letter-spacing:.05em}.price{font-size:25px;font-weight:950;letter-spacing:-.7px}.price small{font-size:12px;color:#9fb0c7;font-weight:750;letter-spacing:0}.priceHint{font-size:11px;color:#8fa0b7;text-align:right;line-height:1.35}
+.spec b{font-size:12px;letter-spacing:.01em}.spec span{font-size:14px;line-height:1.45;color:#eef3fa}.phoneName{line-height:1.12}.tag{font-weight:700}
+.priceNotice{margin:14px 0 0;padding:12px 14px;border:1px dashed #35415a;border-radius:13px;color:#9aa9bd;font-size:12px;line-height:1.55}
+@media(max-width:520px){.cardBtns{grid-template-columns:1fr}.priceRow{align-items:start}.priceHint{max-width:120px}}
+.comparePanel{margin:46px 0 10px;background:linear-gradient(180deg,#121722,#0d121b);border:1px solid var(--line);border-radius:22px;padding:18px}
+.compareGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compareItem{background:#0c1119;border:1px solid #242e40;border-radius:16px;padding:15px}
+.compareTable{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin-top:12px}.compareTable div{background:#121824;border-radius:10px;padding:9px;color:#cdd6e4}
+.empty{color:var(--muted);padding:10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:80}
+.modal.open{display:flex}
+.modalBox{width:min(760px,100%);max-height:88vh;overflow:auto;background:#111722;border:1px solid #303a50;border-radius:24px;padding:20px}
+.modalHead{display:flex;justify-content:space-between;gap:14px;align-items:start}.close{border:1px solid #33405a;background:#182131;color:white;border-radius:12px;padding:9px 12px}
+.detailGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.detail{background:#0d121b;border:1px solid #232d40;border-radius:14px;padding:12px}.detail b{display:block;font-size:12px;color:#9fb0c7;margin-bottom:5px}
+.notice{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6}
+footer{padding:34px 0 50px;color:var(--muted);font-size:13px}
+@media(max-width:1050px){.controls{grid-template-columns:1fr 1fr 1fr}.controls input{grid-column:1/-1}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.navlinks,.navBadge{display:none}.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.categories{grid-template-columns:1fr 1fr}.compareGrid{grid-template-columns:1fr}.detailGrid{grid-template-columns:1fr}.hero{padding-top:36px}.stats{grid-template-columns:1fr}.phoneArt{height:220px}.hero h1{letter-spacing:-2px}.cardBtns{position:sticky;bottom:8px}}
+
+.devicePreview{position:relative;height:220px;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(117,87,255,.16),transparent 48%),#0c1119;border:1px solid #202b3c;border-radius:18px;overflow:hidden;margin-bottom:14px}
+.devicePreview img{max-width:82%;max-height:190px;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.34));transition:transform .22s ease}.card:hover .devicePreview img{transform:scale(1.035)}
+.award{position:absolute;top:10px;left:10px;z-index:2;background:rgba(8,12,18,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:999px;padding:7px 10px;font-size:11px;font-weight:900;color:#f4f7fb}
+.favorite{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:12px;border:1px solid #33405a;background:rgba(12,17,25,.88);color:#dce4ef;font-size:18px;display:grid;place-items:center}.favorite.on{color:#ff7d95;border-color:rgba(255,102,122,.55);background:rgba(255,102,122,.11)}
+.ratingGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.ratingPill{background:#0d131d;border:1px solid #263348;border-radius:12px;padding:9px 10px}.ratingPill b{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#dce6f4}.miniBar{height:5px;background:#1d2635;border-radius:999px;overflow:hidden;margin-top:7px}.miniBar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:999px}
+.best{outline:1px solid rgba(73,217,139,.65);background:rgba(73,217,139,.10)!important;color:#a1f4c4!important}.compareTable .label{color:#9fb0c7;font-size:11px;display:block;margin-bottom:3px}.compareTable .value{font-weight:800;color:#eef3fa}
+.favCounter{font-size:12px;color:#dfe8f5;border:1px solid #2c3850;background:#111827;border-radius:999px;padding:7px 10px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <div class="brandlogo">Phone<span>Rank</span> 2026</div>
+    <nav class="navlinks"><a href="#rating">Рейтинг</a><a href="#compare">Сравнение</a><a href="#about">О проекте</a></nav>
+    <div class="navActions"><span class="navBadge">6 флагманов · 2026</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="hero">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> Подборка флагманов 2026</div>
+    <h1>Выбирай смартфон без сотни открытых вкладок.</h1>
+    <p>Сравниваем экран, камеры, процессор, автономность, зарядку и память. Выбирай категорию, находи модель и открывай подробную карточку.</p>
+    <div class="heroActions">
+      <a class="btn btnPrimary" href="#rating">Смотреть рейтинг</a>
+      <a class="btn btnGhost" href="#compare">Сравнить телефоны</a>
+    </div>
+  </div>
+  <aside class="featured">
+    <div class="phoneArt"><div class="phoneMock"><div class="camera"></div></div></div>
+    <div class="rank">№1 в общем рейтинге</div>
+    <div class="featuredTitle">Samsung Galaxy S26 Ultra</div>
+    <div class="bigScore">9.7<small>/10</small></div>
+    <div class="chips"><span class="chip">≈ 145 000 ₽</span><span class="chip">200 МП</span><span class="chip">6.9″</span><span class="chip">5000 мА·ч</span><span class="chip">S Pen</span></div>
+  </aside>
+</section>
+
+<section class="stats" aria-label="Краткая статистика">
+  <div class="stat"><b>6</b><span>флагманских моделей</span></div>
+  <div class="stat"><b>6 брендов</b><span>Apple, Samsung, Google и другие</span></div>
+  <div class="stat"><b>2 модели</b><span>можно сравнить одновременно</span></div>
+</section>
+
+<section>
+  <div class="categories" id="categories">
+    <button class="cat active" data-cat="all"><b>🏆 Лучшие в целом</b><span>Сбалансированный рейтинг</span></button>
+    <button class="cat" data-cat="camera"><b>📸 Камера</b><span>Фото и видео</span></button>
+    <button class="cat" data-cat="gaming"><b>🎮 Для игр</b><span>Мощность и герцовка</span></button>
+    <button class="cat" data-cat="battery"><b>🔋 Автономность</b><span>Большая батарея и зарядка</span></button>
+  </div>
+</section>
+
+<section id="rating">
+  <div class="sectionHead">
+    <div><h2>Рейтинг смартфонов</h2><p id="count">6 моделей</p></div>
+  </div>
+  <div class="controls">
+    <input id="search" placeholder="Поиск: iPhone, Samsung, OnePlus..." aria-label="Поиск">
+    <select id="brand"><option value="all">Все бренды</option><option>Samsung</option><option>Apple</option><option>Google</option><option>OnePlus</option><option>OPPO</option><option>HONOR</option></select>
+    <select id="priceFilter"><option value="all">Любая цена</option><option value="0-100000">до 100 000 ₽</option><option value="100001-130000">100–130 тыс. ₽</option><option value="130001-999999">от 130 тыс. ₽</option></select>
+    <select id="memoryFilter"><option value="all">Любая память</option><option value="256">от 256 ГБ</option><option value="512">от 512 ГБ</option></select>
+    <select id="sort"><option value="rank">По рейтингу</option><option value="price">По цене</option><option value="battery">По аккумулятору</option><option value="screen">По экрану</option></select>
+  </div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section id="compare" class="comparePanel">
+  <div class="sectionHead" style="margin-top:0">
+    <div><h2>Сравнение</h2><p>Добавь до двух моделей</p></div>
+    <button class="btn btnGhost" id="clear" type="button">Очистить</button>
+  </div>
+  <div class="compareGrid" id="compareGrid"><div class="empty">Пока ничего не выбрано.</div></div>
+</section>
+
+<section id="about" class="notice">
+  <b style="color:#e7ecf5">О данных:</b> часть параметров может различаться в зависимости от страны, версии памяти и рынка. Для финальной публикации сайта лучше указывать официальные страницы производителей в качестве источников.
+</section>
+<div class="wrap"><div class="priceNotice">Цены ориентировочные и могут меняться в зависимости от страны, магазина, объёма памяти и акций. Для рейтинга используются приблизительные цены: рубли показаны крупно для удобства, евро — дополнительной строкой.</div></div>
+<footer>PhoneRank 2026 · независимый каталог для удобного сравнения смартфонов.</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modalBox">
+    <div class="modalHead">
+      <div><div class="rank" id="modalBrand"></div><h2 id="modalTitle" style="margin:4px 0 0"></h2></div>
+      <button type="button" class="close" id="closeModal">Закрыть</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const phones=[
+{rank:1,brand:"Samsung",name:"Galaxy S26 Ultra",score:9.7,priceNum:145000,priceRub:"145 000 ₽",priceEur:"€1 449",priceNote:"примерно от официальной цены",screen:6.9,hz:"до 120 Гц",chip:"Snapdragon 8 Elite Gen 5 for Galaxy",battery:5000,charge:"до 75% примерно за 30 мин",camera:"200 МП + 50 МП tele",memory:"256 ГБ – 1 ТБ",memoryGB:256,cats:["camera","gaming"],winner:"Лучший в целом",award:"🏆 №1 в рейтинге",pros:["камера","экран","S Pen"],ratings:{camera:9.8,gaming:9.6,battery:9.1,screen:9.8},img:"https://www.whatmobile.com.pk/admin/images/Samsung/Galaxy%20S26%20Ultra/Samsung-Galaxy-S26-Ultra-Image-2.jpg"},
+{rank:2,brand:"Apple",name:"iPhone 17 Pro Max",score:9.6,priceNum:148000,priceRub:"148 000 ₽",priceEur:"€1 479",priceNote:"примерно от 256 ГБ",screen:6.9,hz:"ProMotion",chip:"A19 Pro",battery:5000,charge:"быстрая зарядка",camera:"48 МП Pro Fusion",memory:"256 ГБ – 2 ТБ",memoryGB:256,cats:["camera"],winner:"Лучший iPhone",award:"🎬 Лучшее видео",pros:["видео","экосистема","производительность"],ratings:{camera:9.7,gaming:9.4,battery:9.2,screen:9.7},img:"https://kabayandeals.com/cdn/shop/files/Untitleddesign_31.png?v=1765343082&width=533"},
+{rank:3,brand:"OnePlus",name:"OnePlus 15",score:9.5,priceNum:95000,priceRub:"95 000 ₽",priceEur:"€949",priceNote:"примерная цена",screen:6.78,hz:"до 165 Гц в играх",chip:"Snapdragon 8 Elite Gen 5",battery:7300,charge:"120 Вт / 50 Вт wireless",camera:"50 + 50 + 50 МП",memory:"256 или 512 ГБ",memoryGB:256,cats:["gaming","battery","camera"],winner:"Мощность + автономность",award:"💎 Цена / мощность",pros:["7300 мА·ч","165 Гц","120 Вт"],ratings:{camera:9.2,gaming:9.9,battery:9.9,screen:9.5},img:"https://cdn.idealo.com/folder/Product/208418/6/208418665/s3_produktbild_max/oneplus-15-12gb-256gb-sand-storm.jpg"},
+{rank:4,brand:"OPPO",name:"Find X9 Pro",score:9.4,priceNum:100000,priceRub:"100 000 ₽",priceEur:"€999",priceNote:"примерная цена",screen:6.78,hz:"120 Гц",chip:"MediaTek Dimensity 9500",battery:7500,charge:"80 Вт / 50 Вт wireless",camera:"50 + 200 + 50 МП",memory:"512 ГБ",memoryGB:512,cats:["camera","battery"],winner:"Лучший зум",award:"🔭 Лучший зум",pros:["200 МП теле","7500 мА·ч","Hasselblad"],ratings:{camera:9.8,gaming:9.3,battery:9.9,screen:9.4},img:"https://kaza.com.eg/pub/media/catalog/product/cache/2f071798f77b0deb4c04afd283b2ac15/o/p/oppo-find-x9-pro-titanim.jpg"},
+{rank:5,brand:"HONOR",name:"Magic8 Pro",score:9.3,priceNum:130000,priceRub:"130 000 ₽",priceEur:"€1 300",priceNote:"примерная цена",screen:6.71,hz:"120 Гц",chip:"Snapdragon 8 Elite Gen 5",battery:7100,charge:"100 Вт / 80 Вт wireless",camera:"50 + 200 + 50 МП",memory:"512 ГБ",memoryGB:512,cats:["camera","gaming","battery"],winner:"Сильный универсал",award:"⚡ Универсал",pros:["200 МП теле","7100 мА·ч","80 Вт wireless"],ratings:{camera:9.5,gaming:9.6,battery:9.8,screen:9.4},img:"https://static.orangeromania.ro/webshop-images/hds_hon0103702/honor_honor_magic8_pro_5g_512gb_dual_sim_sunrise_gold_l100871_3.png"},
+{rank:6,brand:"Google",name:"Pixel 10 Pro XL",score:9.2,priceNum:130000,priceRub:"130 000 ₽",priceEur:"€1 299",priceNote:"примерная цена от",screen:6.8,hz:"1–120 Гц",chip:"Google Tensor G5",battery:5200,charge:"до 70% примерно за 30 минут / Qi2",camera:"Pro triple camera",memory:"256 ГБ – 1 ТБ",memoryGB:256,cats:["camera"],winner:"Лучший AI-фото",award:"✨ Лучший AI-фото",pros:["AI-функции","яркий экран","Qi2"],ratings:{camera:9.8,gaming:8.8,battery:9.1,screen:9.6},img:"https://cdn.viettablet.com/images/detailed/70/google-pixel-10-pro-xl-11.jpg"}
+];
+let activeCat="all", compare=[], favorites=new Set(JSON.parse(localStorage.getItem("phoneRankFavs")||"[]"));
+const cards=document.getElementById("cards"), search=document.getElementById("search"),brand=document.getElementById("brand"),sort=document.getElementById("sort"),priceFilter=document.getElementById("priceFilter"),memoryFilter=document.getElementById("memoryFilter"),count=document.getElementById("count");
+
+function filtered(){
+  const q=search.value.trim().toLowerCase();
+  const [pmin,pmax]=priceFilter.value==="all"?[0,Infinity]:priceFilter.value.split("-").map(Number);
+  const minMem=memoryFilter.value==="all"?0:Number(memoryFilter.value);
+  let a=phones.filter(p=>(activeCat==="all"||p.cats.includes(activeCat))&&(brand.value==="all"||p.brand===brand.value)&&(p.priceNum>=pmin&&p.priceNum<=pmax)&&p.memoryGB>=minMem&&(`${p.brand} ${p.name}`.toLowerCase().includes(q)));
+  if(sort.value==="battery")a.sort((x,y)=>(y.battery||0)-(x.battery||0));
+  else if(sort.value==="screen")a.sort((x,y)=>y.screen-x.screen);
+  else if(sort.value==="price")a.sort((x,y)=>x.priceNum-y.priceNum);
+  else a.sort((x,y)=>x.rank-y.rank);
+  return a;
+}
+function ratingHTML(p){
+  const labels={camera:"📸 Камера",gaming:"🎮 Игры",battery:"🔋 Батарея",screen:"🖥 Экран"};
+  return `<div class="ratingGrid">${Object.entries(p.ratings).map(([k,v])=>`<div class="ratingPill"><b><span>${labels[k]}</span><span>${v}</span></b><div class="miniBar"><i style="width:${v*10}%"></i></div></div>`).join("")}</div>`;
+}
+function updateFavCounter(){document.getElementById("favCounter").textContent=`♥ ${favorites.size}`}
+function toggleFavorite(id){favorites.has(id)?favorites.delete(id):favorites.add(id);localStorage.setItem("phoneRankFavs",JSON.stringify([...favorites]));updateFavCounter();render()}
+function render(){
+  const arr=filtered();
+  count.textContent=`${arr.length} ${arr.length===1?"модель":"моделей"}`;
+  cards.innerHTML=arr.map(p=>`<article class="card">
+    <div class="devicePreview"><span class="award">${p.award}</span><button class="favorite ${favorites.has(p.rank)?"on":""}" data-fav="${p.rank}" title="В избранное">${favorites.has(p.rank)?"♥":"♡"}</button><img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy"></div>
+    <div class="cardTop"><div><div class="rank">№ ${p.rank} · ${p.winner}</div><div class="phoneName">${p.name}</div><div class="phoneBrand">${p.brand}</div></div><div class="score">${p.score}</div></div>
+    <div class="scorebar"><i style="width:${p.score*10}%"></i></div>
+    <div class="priceRow"><div><div class="priceLabel">Примерная цена</div><div class="price">≈ ${p.priceRub}<small style="display:block;margin-top:3px;font-size:12px">${p.priceEur}</small></div></div><div class="priceHint">${p.priceNote}<br>цена может меняться</div></div>
+    ${ratingHTML(p)}
+    <div class="specs"><div class="spec"><b>Экран</b><span>${p.screen}″ · ${p.hz}</span></div><div class="spec"><b>Процессор</b><span>${p.chip}</span></div><div class="spec"><b>Батарея</b><span>${p.battery?p.battery+" мА·ч":"—"}</span></div><div class="spec"><b>Память</b><span>${p.memory}</span></div></div>
+    <div class="tags">${p.pros.map(x=>`<span class="tag">${x}</span>`).join("")}</div>
+    <div class="cardBtns"><button type="button" class="btn btnGhost details" data-id="${p.rank}">ⓘ Подробнее</button><button type="button" class="btn btnPrimary cmp ${compare.includes(p.rank)?"isSelected":""}" data-id="${p.rank}">${compare.includes(p.rank)?"✓ В сравнении":"⇄ Сравнить"}</button></div>
+  </article>`).join("");
+  document.querySelectorAll(".details").forEach(b=>b.addEventListener("click",()=>openDetails(+b.dataset.id)));
+  document.querySelectorAll(".cmp").forEach(b=>b.addEventListener("click",()=>addCompare(+b.dataset.id)));
+  document.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",()=>toggleFavorite(+b.dataset.fav)));
+}
+function openDetails(id){
+  const p=phones.find(x=>x.rank===id);
+  document.getElementById("modalBrand").textContent=`${p.brand} · ${p.score}/10`;
+  document.getElementById("modalTitle").textContent=p.name;
+  document.getElementById("modalBody").innerHTML=`<div class="devicePreview" style="height:250px;margin-top:16px"><span class="award">${p.award}</span><img src="${p.img}" alt="${p.name}"></div><div class="priceRow"><div><div class="priceLabel">Примерная цена</div><div class="price">≈ ${p.priceRub}<small style="display:block;margin-top:3px;font-size:12px">${p.priceEur}</small></div></div><div class="priceHint">${p.priceNote}<br>зависит от магазина и памяти</div></div>${ratingHTML(p)}<div class="detailGrid"><div class="detail"><b>Экран</b>${p.screen}″ · ${p.hz}</div><div class="detail"><b>Процессор</b>${p.chip}</div><div class="detail"><b>Аккумулятор</b>${p.battery} мА·ч</div><div class="detail"><b>Зарядка</b>${p.charge}</div><div class="detail"><b>Камеры</b>${p.camera}</div><div class="detail"><b>Память</b>${p.memory}</div></div><h3>Сильные стороны</h3><div class="tags">${p.pros.map(x=>`<span class="tag">${x}</span>`).join("")}</div>`;
+  document.getElementById("modal").classList.add("open");
+}
+function addCompare(id){if(compare.includes(id))compare=compare.filter(x=>x!==id);else{if(compare.length>=2)compare.shift();compare.push(id)}renderCompare();render()}
+function renderCompare(){
+  const box=document.getElementById("compareGrid");
+  if(!compare.length){box.innerHTML='<div class="empty">Пока ничего не выбрано.</div>';return}
+  const chosen=compare.map(id=>phones.find(x=>x.rank===id));
+  const maxScore=Math.max(...chosen.map(p=>p.score)),maxBattery=Math.max(...chosen.map(p=>p.battery||0)),minPrice=Math.min(...chosen.map(p=>p.priceNum)),maxCamera=Math.max(...chosen.map(p=>p.ratings.camera)),maxGaming=Math.max(...chosen.map(p=>p.ratings.gaming));
+  box.innerHTML=chosen.map(p=>`<div class="compareItem"><div class="rank">${p.brand}</div><h3 style="margin:5px 0 12px">${p.name}</h3><div class="compareTable"><div class="${p.score===maxScore&&chosen.length>1?'best':''}"><span class="label">Общий рейтинг</span><span class="value">⭐ ${p.score}/10</span></div><div class="${p.priceNum===minPrice&&chosen.length>1?'best':''}"><span class="label">Цена</span><span class="value">≈ ${p.priceRub}</span><br><small>${p.priceEur}</small></div><div class="${p.battery===maxBattery&&chosen.length>1?'best':''}"><span class="label">Батарея</span><span class="value">🔋 ${p.battery} мА·ч</span></div><div><span class="label">Экран</span><span class="value">🖥 ${p.screen}″</span></div><div class="${p.ratings.camera===maxCamera&&chosen.length>1?'best':''}"><span class="label">Камера</span><span class="value">📸 ${p.ratings.camera}/10</span></div><div class="${p.ratings.gaming===maxGaming&&chosen.length>1?'best':''}"><span class="label">Игры</span><span class="value">🎮 ${p.ratings.gaming}/10</span></div><div style="grid-column:1/-1"><span class="label">Процессор</span><span class="value">⚙ ${p.chip}</span></div></div></div>`).join("");
+}
+
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCat=b.dataset.cat;render();
+}));
+[search,brand,priceFilter,memoryFilter,sort].forEach(x=>x.addEventListener("input",render));
+document.getElementById("clear").addEventListener("click",()=>{compare=[];renderCompare()});
+document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("modal").classList.remove("open"));
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("open")});
+updateFavCounter();render();renderCompare();
+</script>
+</body>
+</html>
